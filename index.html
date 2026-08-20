@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kirk Orense | About Me</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #0d0b1a;
+        color: #ffffff;
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .glow-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 195, 255, 0.25),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(122, 0, 255, 0.25),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 0, 255, 0.1),
+            transparent 50%
+          );
+        animation: pulseGlow 8s ease-in-out infinite alternate;
+      }
+
+      @keyframes pulseGlow {
+        0% {
+          background:
+            radial-gradient(
+              circle at 20% 20%,
+              rgba(0, 195, 255, 0.25),
+              transparent 40%
+            ),
+            radial-gradient(
+              circle at 80% 80%,
+              rgba(122, 0, 255, 0.25),
+              transparent 40%
+            );
+        }
+        100% {
+          background:
+            radial-gradient(
+              circle at 30% 30%,
+              rgba(0, 255, 255, 0.35),
+              transparent 45%
+            ),
+            radial-gradient(
+              circle at 70% 70%,
+              rgba(180, 0, 255, 0.35),
+              transparent 45%
+            );
+        }
+      }
+
+      /* Code symbols floating / appearing */
+      .code-symbols {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .code-symbol {
+        position: absolute;
+        color: #c084fc; /* purplish */
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-shadow:
+          0 0 8px #c084fc,
+          0 0 20px #a855f7,
+          0 0 40px #7a00ff;
+        animation: fadeInOut 4s ease-in-out forwards;
+        white-space: nowrap;
+        will-change: opacity, transform;
+      }
+
+      @keyframes fadeInOut {
+        0% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        80% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+      }
+
+      /* Scroll reveal animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .neon-text {
+        color: #00c3ff;
+        text-shadow:
+          0 0 5px #00c3ff,
+          0 0 20px #7a00ff,
+          0 0 40px #7a00ff;
+      }
+
+      .section-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #00c3ff, #7a00ff);
+        border-radius: 2px;
+        box-shadow: 0 0 10px #00c3ff;
+      }
+
+      .profile-img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #00c3ff;
+        box-shadow:
+          0 0 20px #00c3ff,
+          0 0 40px #7a00ff,
+          0 0 80px #7a00ff;
+        transition: transform 0.3s ease;
+      }
+
+      .profile-img:hover {
+        transform: scale(1.05);
+      }
+
+      .contact-badge {
+        display: inline-block;
+        background: rgba(0, 195, 255, 0.1);
+        border: 1px solid #00c3ff;
+        color: #ffffff;
+        border-radius: 30px;
+        padding: 0.5rem 1.2rem;
+        margin: 0.3rem;
+        font-size: 0.95rem;
+        box-shadow: 0 0 10px rgba(0, 195, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .contact-badge i {
+        margin-right: 8px;
+        color: #00c3ff;
+      }
+
+      .contact-badge:hover {
+        background: rgba(0, 195, 255, 0.2);
+        box-shadow: 0 0 20px rgba(0, 195, 255, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .neon-card {
+        background: rgba(13, 11, 26, 0.7);
+        border: 1px solid rgba(0, 195, 255, 0.4);
+        border-radius: 16px;
+        box-shadow:
+          0 0 15px rgba(0, 195, 255, 0.2),
+          0 0 30px rgba(122, 0, 255, 0.15);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+
+      .neon-card:hover {
+        border-color: #00c3ff;
+        box-shadow:
+          0 0 25px rgba(0, 195, 255, 0.5),
+          0 0 60px rgba(122, 0, 255, 0.4);
+        transform: translateY(-5px);
+      }
+
+      .card-title {
+        color: #00c3ff;
+        font-weight: 600;
+        text-shadow: 0 0 5px rgba(0, 195, 255, 0.8);
+      }
+
+      .list-unstyled li {
+        padding: 0.3rem 0;
+        border-bottom: 1px solid rgba(0, 195, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .list-unstyled li:last-child {
+        border-bottom: none;
+      }
+
+      .badge-tech {
+        background: rgba(0, 195, 255, 0.15);
+        color: #ffffff;
+        border: 1px solid #00c3ff;
+        border-radius: 20px;
+        padding: 0.5rem 1.2rem;
+        margin: 0.25rem;
+        font-weight: 400;
+        display: inline-block;
+        box-shadow: 0 0 8px rgba(0, 195, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .badge-tech:hover {
+        background: rgba(0, 195, 255, 0.3);
+        box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .neon-link {
+        color: #82dbf7;
+        text-decoration: none;
+        font-weight: 600;
+        text-shadow: 0 0 8px rgba(122, 0, 255, 0.8);
+        transition: all 0.3s ease;
+      }
+
+      .neon-link:hover {
+        color: #af34f7;
+        text-shadow: 0 0 12px rgba(0, 195, 255, 0.8);
+      }
+
+      footer a {
+        color: #00c3ff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      footer a:hover {
+        color: #7a00ff;
+        text-shadow: 0 0 10px #7a00ff;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .tech-marquee {
+        overflow: hidden;
+        white-space: nowrap;
+        border: 1px solid rgba(0, 195, 255, 0.4);
+        border-radius: 12px;
+        padding: 12px 0;
+        margin: 2rem 0;
+        background: rgba(0, 195, 255, 0.08);
+        box-shadow: 0 0 15px rgba(0, 195, 255, 0.2);
+      }
+
+      .tech-marquee-inner {
+        display: inline-block;
+        animation: marquee 20s linear infinite;
+      }
+
+      .tech-marquee span {
+        margin: 0 20px;
+        font-size: 1.2rem;
+        color: #ffffff;
+        text-shadow: 0 0 8px rgba(0, 195, 255, 0.8);
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow-bg"></div>
+    <div class="code-symbols" id="code-symbols"></div>
+
+    <div class="container py-5">
+      <header class="text-center mb-5 reveal">
+        <img
+          src="1000076780.png"
+          alt="Profile Photo"
+          class="profile-img mb-4"
+        />
+        <h1 class="neon-text mb-2">KIRK MATTHEW S. ORENSE</h1>
+        <p class="lead mb-4" style="color: #ffffff">
+          Programmer | Modder | Reverse Engineer
+        </p>
+        <div class="mb-4">
+          <span class="contact-badge"
+            ><i class="bi bi-geo-alt"></i>56-A4 Howmart Rd., Baesa, Q.C</span
+          >
+          <span class="contact-badge"
+            ><i class="bi bi-telephone"></i>0935 945 4423</span
+          >
+          <span class="contact-badge"
+            ><i class="bi bi-envelope"></i>orensekirk@gmail.com</span
+          >
+        </div>
+      </header>
+
+      <section id="education" class="mb-5 reveal">
+        <h2 class="section-title neon-text">Education</h2>
+        <div class="card neon-card">
+          <div class="card-body p-4">
+            <h3 class="card-title h5">Quezon City University</h3>
+            <p class="mb-0" style="color: #ffffff">
+              Bachelor of Science in Information Technology
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="mb-5 reveal">
+        <h2 class="section-title neon-text">About Me</h2>
+        <div class="card neon-card">
+          <div class="card-body p-4">
+            <ul class="list-unstyled mb-0">
+              <li>
+                <i
+                  class="bi bi-code-slash"
+                  style="color: #00c3ff; margin-right: 8px"
+                ></i
+                >Has programming and modding experiences for more than 6 years.
+                Since 2020
+              </li>
+              <li>
+                <i
+                  class="bi bi-code-slash"
+                  style="color: #00c3ff; margin-right: 8px"
+                ></i
+                >Lead Programmer in group projects since 2023.
+              </li>
+              <li>
+                <i
+                  class="bi bi-code-slash"
+                  style="color: #00c3ff; margin-right: 8px"
+                ></i
+                >Has made solo projects outside and inside school.
+              </li>
+              <li>
+                <i
+                  class="bi bi-code-slash"
+                  style="color: #00c3ff; margin-right: 8px"
+                ></i
+                >Loves to program and make tools, especially for modding and
+                reverse engineering.
+              </li>
+              <li>
+                <i
+                  class="bi bi-code-slash"
+                  style="color: #00c3ff; margin-right: 8px"
+                ></i
+                >Loves to mod games.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="mb-5 reveal">
+        <h2 class="section-title neon-text">Skills</h2>
+        <div class="card neon-card">
+          <div class="card-body p-4">
+            <div class="row">
+              <div class="col-md-6">
+                <ul class="list-unstyled mb-0">
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Fast Learning Ability
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Adaptability
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Discipline
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Socialization
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Problem-Solving Skills
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-unstyled mb-0">
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Can work solo and by group
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Cooperative
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Responsible
+                  </li>
+                  <li>
+                    <i
+                      class="bi bi-lightning-charge-fill"
+                      style="color: #00c3ff; margin-right: 8px"
+                    ></i
+                    >Efficiency in AI Communication
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="mb-5 reveal">
+        <h2 class="section-title neon-text">Projects Made</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card neon-card h-100">
+              <div class="card-body">
+                <h3 class="card-title h5">Reverse Engineering Tools</h3>
+                <ul class="list-unstyled" style="color: #ffffff">
+                  <li>1. Lightweight Reverse Engineering Tool</li>
+                  <li>2. SFV Mapper: Strings Functions Vtables</li>
+                  <li>3. Functions Flow Mapper</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card neon-card h-100">
+              <div class="card-body">
+                <h3 class="card-title h5">Cheat Engine Tool</h3>
+                <p class="card-text" style="color: #ffffff">
+                  Cheat Engine Tool/Trainer
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card neon-card h-100">
+              <div class="card-body">
+                <h3 class="card-title h5">3D Mesh Editor</h3>
+                <p class="card-text" style="color: #ffffff">
+                  3D Custom Mesh Editor for a specific game
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card neon-card h-100">
+              <div class="card-body">
+                <h3 class="card-title h5">Kiosk Dashboard</h3>
+                <p class="card-text" style="color: #ffffff">
+                  Kiosk + Desktop Dashboard connected by MongoDB
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card neon-card h-100">
+              <div class="card-body">
+                <h3 class="card-title h5">Discord Bots</h3>
+                <p class="card-text" style="color: #ffffff">
+                  Functional Discord Bots
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="languages" class="mb-5 reveal">
+        <h2 class="section-title neon-text">Languages & Tools Used</h2>
+        <div class="card neon-card">
+          <div class="card-body p-4">
+            <h3 class="card-title h6">Frontend</h3>
+            <div class="mb-3">
+              <span class="badge-tech">HTML</span>
+              <span class="badge-tech">CSS</span>
+              <span class="badge-tech">JS</span>
+              <span class="badge-tech">PHP</span>
+            </div>
+            <h3 class="card-title h6">Backend</h3>
+            <div class="mb-3">
+              <span class="badge-tech">Java</span>
+              <span class="badge-tech">Python</span>
+              <span class="badge-tech">C++</span>
+              <span class="badge-tech">C</span>
+              <span class="badge-tech">JSON</span>
+            </div>
+            <h3 class="card-title h6">Database</h3>
+            <div class="mb-3">
+              <span class="badge-tech">SQL</span>
+              <span class="badge-tech">SQLite</span>
+              <span class="badge-tech">MongoDB</span>
+              <span class="badge-tech">GPickle</span>
+            </div>
+            <h3 class="card-title h6">Reverse Engineering & Modding</h3>
+            <div>
+              <span class="badge-tech">x86 Assembly</span>
+              <span class="badge-tech">Lua</span>
+              <span class="badge-tech">XML</span>
+              <span class="badge-tech">Ghidra</span>
+              <span class="badge-tech">NetworkX</span>
+              <span class="badge-tech">Cheat Engine</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tech-marquee reveal">
+        <div class="tech-marquee-inner">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span
+          ><span>PHP</span><span>Python</span><span>Java</span><span>C++</span
+          ><span>C</span><span>SQL</span><span>MongoDB</span><span>SQLite</span
+          ><span>x86 Assembly</span><span>Lua</span><span>XML</span
+          ><span>Ghidra</span><span>NetworkX</span><span>Cheat Engine</span
+          ><span>Bootstrap</span><span>GitHub</span> <span>HTML</span
+          ><span>CSS</span><span>JavaScript</span><span>PHP</span
+          ><span>Python</span><span>Java</span><span>C++</span><span>C</span
+          ><span>SQL</span><span>MongoDB</span><span>SQLite</span
+          ><span>x86 Assembly</span><span>Lua</span><span>XML</span
+          ><span>Ghidra</span><span>NetworkX</span><span>Cheat Engine</span
+          ><span>Bootstrap</span><span>GitHub</span>
+        </div>
+      </div>
+
+      <footer class="text-center mt-5 reveal">
+        <p>
+          More projects to come in my GitHub! ->
+          <a
+            href="https://github.com/XRow7777"
+            target="_blank"
+            class="neon-link"
+            >github.com/XRow7777</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Code statements for background
+      const codeStatements = [
+        "const pvx = await fetchData();",
+        "int main() { return 0; }",
+        "public class Main { }",
+        "mov eax, [ebx+4]",
+        "print(f'Hello, world!')",
+        "def fibonacci(n):",
+        "document.querySelector('.app').innerHTML = 'hi';",
+        'System.out.println("Java");',
+        "char* str = malloc(10);",
+        "xor eax, eax",
+        "while (true) { }",
+        "try { something(); } catch (e) { console.error(e); }",
+        "lambda x: x * 2",
+        'std::cout << "Hello";',
+        "function greet(name) { return 'Hi ' + name; }",
+        "if (score >= 100) { result = 'A'; }",
+        "async function init() { await load(); }",
+        "import React from 'react';",
+        "SELECT * FROM users;",
+        'print(f"Result: {value}")',
+        "for (let i = 0; i < 10; i++) { console.log(i); }",
+        "push ebp",
+        "pop ebp",
+        "call _printf",
+        "sub esp, 16",
+        "add eax, 1",
+        "jmp short loc_401020",
+        "lea esi, [ebp-4]",
+        "test eax, eax",
+        "jz short loc_401000",
+        "mov ecx, [ebp+8]",
+        "cmp eax, 0",
+        "const Mesh = new THREE.JS();",
+        "static void Main(string[] args) { }",
+        "int[] arr = new int[5];",
+        "using System;",
+        "namespace MyApp { }",
+        "def reverse_engineer(binary):",
+        "return self.value",
+        "super().__init__()",
+        "ArrayList<String> list = new ArrayList<>();",
+        "Map<String, Integer> map = new HashMap<>();",
+        "for (Map.Entry<String, Integer> entry : map.entrySet()) {}",
+        "try { Thread.sleep(1000); } catch (InterruptedException e) {}",
+        "public static void main(String[] args) { }",
+        "System.arraycopy(src, 0, dest, 0, src.length);",
+        "print('Loading...')",
+        "function componentDidMount() { }",
+        "export default App;",
+        "const [state, setState] = useState(null);",
+        "useEffect(() => { fetchData(); }, []);",
+        "window.addEventListener('scroll', onScroll);",
+        "document.body.style.background = 'dark';",
+        "localStorage.setItem('key', 'value');",
+        "JSON.parse(localStorage.getItem('key'));",
+        "setTimeout(() => { animate(); }, 1000);",
+        "setInterval(() => { update(); }, 16);",
+        "clearTimeout(timer);",
+        "clearInterval(interval);",
+        "Math.max.apply(null, arr);",
+        "Array.prototype.map.call(nodeList, fn);",
+        "Object.keys(obj).forEach(key => {});",
+        "Promise.all([p1, p2]).then(() => {});",
+        "fetch('/api').then(res => res.json()).then(data => {});",
+        "axios.get('/api/data').then(response => {});",
+        "import axios from 'axios';",
+        'const Kirk = "Pogi, eme...";',
+        "mov eax, ebx",
+        "add eax, 1",
+        "sub esp, 16",
+        "call _printf",
+        "push ebp",
+        "pop ebp",
+        "lea esi, [ebp-4]",
+        "test eax, eax",
+        "jz short loc_401000",
+        "jmp short loc_401020",
+        "xor eax, eax",
+        "for (int lol = 69; lol <= 50; lol = lol + 10)",
+        'public class Main { public static void main(String[] args) { System.out.println("Hello"); } }',
+        "int x = 5;",
+        'String name = "Kirk";',
+        "List<String> list = new ArrayList<>();",
+        "Map<String, Integer> map = new HashMap<>();",
+        "for (int i = 0; i < 10; i++) { System.out.print(i); }",
+        "try { Thread.sleep(1000); } catch (InterruptedException e) { e.printStackTrace(); }",
+        'print(f"Result: {value}")',
+        "def fibonacci(n): return n if n <= 1 else fibonacci(n-1) + fibonacci(n-2)",
+        "lambda x: x ** 2",
+        "import os; print(os.getcwd())",
+        "with open('file.txt', 'r') as f: data = f.read()",
+        "for i in range(10): print(i)",
+        "if __name__ == '__main__': main()",
+        "class Person: def __init__(self, name): self.name = name",
+        "try: risky() except Exception as e: print(e)",
+        "return sum([1,2,3])",
+        "print('Loading...')",
+        'std::cout << "Hello C++";',
+        "int* ptr = new int(5);",
+        "delete ptr;",
+        "void function() { }",
+      ];
+
+      function getRandomStatement() {
+        return codeStatements[
+          Math.floor(Math.random() * codeStatements.length)
+        ];
+      }
+
+      const codeSymbolsContainer = document.getElementById("code-symbols");
+
+      function createCodeSymbol() {
+        const span = document.createElement("span");
+        span.className = "code-symbol";
+        span.textContent = getRandomStatement();
+        span.style.left = Math.random() * 85 + "%";
+        span.style.top = Math.random() * 85 + "%";
+        span.style.animationDuration = 3 + Math.random() * 4 + "s";
+        codeSymbolsContainer.appendChild(span);
+
+        span.addEventListener("animationend", () => {
+          span.remove();
+        });
+      }
+
+      function spawnSymbols() {
+        createCodeSymbol();
+        setTimeout(spawnSymbols, 800 + Math.random() * 1200); // faster: 0.8–2 seconds
+      }
+      spawnSymbols();
+
+      // Scroll reveal animations (re-trigger every time visible)
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            } else {
+              entry.target.classList.remove("visible");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
